@@ -1,0 +1,63 @@
+.directInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+.directInputs label {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.directInputs input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.navigation.directMap {
+  height: clamp(320px, 52dvh, 580px);
+  border-radius: 16px;
+}
+.navigation.directMap .zoom {
+  top: 16px;
+  bottom: auto;
+}
+@media (max-width: 520px) {
+  .directInputs label {
+    flex: 1 1 40%;
+  }
+  .directInputs button {
+    padding: 9px;
+  }
+}
+
+.page:has(.directInputs) {
+  padding-block: 16px 88px;
+  gap: 12px;
+}
+.page .directInputs {
+  padding: 12px;
+  gap: 8px;
+}
+.page .directInputs button {
+  width: auto;
+  flex: 1 0 auto;
+  min-height: 38px;
+}
+.navigation.directMap .perspective {
+  left: 12px;
+  right: auto;
+  top: 12px;
+}
+.page .directMap + a.primary {
+  color: white;
+}
+.page:has(.directInputs) li {
+  padding: 6px;
+}
+@media (max-width: 600px) {
+  .navigation.directMap {
+    height: clamp(300px, calc(100dvh - 380px), 520px);
+  }
+}

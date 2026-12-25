@@ -1,0 +1,466 @@
+.shell > header .pilloitFab {
+  display: inline-flex;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  flex: none;
+}
+svg.pilotAuto {
+  width: 56px;
+  height: auto;
+  overflow: visible;
+}
+.pilloitFab span {
+  font-size: 13px;
+  color: #064f45;
+  background: #e2f7ef;
+  border-radius: 14px 14px 14px 3px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+.pilloitFab:hover span,
+.pilloitFab.active span {
+  color: white;
+  background: var(--green);
+}
+.pilloitDrawer {
+  --paper: #f5f9fa;
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 60;
+  width: min(406px, calc(100vw - 24px));
+  height: min(650px, calc(100dvh - 92px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: white;
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px #061b333b,
+    0 0 0 1px #11395415;
+  outline: none;
+}
+.pilloitDrawer > * {
+  flex: none;
+}
+.pilloitHead,
+.pilotLot,
+.pilotVoice > div,
+.pilotActions,
+.pilloitForm,
+.pilotFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pilloitHead {
+  background: #103447;
+  color: white;
+  padding: 14px 16px 14px 22px;
+}
+.pilloitHead strong {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.pilloitHead small {
+  display: block;
+  color: #bfebe2;
+  font-size: 12px;
+}
+.pilloitHead div {
+  margin-right: auto;
+}
+.pilloitHead button {
+  background: transparent;
+  padding: 9px;
+}
+.pilloitHead button:hover {
+  background: #ffffff23;
+}
+.pilloitDrawer .pilloitBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--paper);
+  padding: 18px;
+}
+.pilotIntro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 18px;
+}
+.pilotIntro .pilotAuto {
+  width: 31%;
+  max-width: 114px;
+}
+.pilotIntro h2 {
+  font-size: 23px;
+  letter-spacing: -0.8px;
+}
+.pilotIntro p {
+  font-size: 14px;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.pilotSuggestions {
+  display: grid;
+  gap: 8px;
+}
+.pilotSuggestions button {
+  gap: 12px;
+  padding: 11px 14px;
+  text-align: left;
+  border: 1px solid #dce7e8;
+  border-radius: 13px;
+  font-weight: 600;
+}
+.pilotSuggestions button:hover {
+  background: #ebfaf3;
+  border-color: #79ceb7;
+}
+.pilotSuggestions svg {
+  color: var(--green);
+}
+.pilotSuggestions svg:last-child {
+  margin-left: auto;
+  width: 16px;
+  color: #6c8191;
+}
+.pilloitMsg {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.pilloitMsg p {
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--ink);
+  padding: 12px 15px;
+  width: fit-content;
+  max-width: 94%;
+  background: white;
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 1px 3px #0a2c4212;
+}
+.pilloitMsg.user p {
+  margin-left: auto;
+  background: #086857;
+  color: white;
+  border-radius: 16px 4px 16px 16px;
+}
+.pilotLots {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  margin-top: 8px;
+}
+.pilotLot {
+  justify-content: space-between;
+  padding: 13px;
+}
+.pilotLot + .pilotLot {
+  border-top: 1px solid var(--line);
+}
+.pilotLot small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+.pilotLot button,
+.pilotVoice button {
+  color: #04624d;
+  background: #ddf7ee;
+  white-space: nowrap;
+}
+.pilotLot button:hover,
+.pilotVoice button:hover {
+  background: #c3f0df;
+}
+.pilotActions {
+  margin-top: 8px;
+}
+.pilotThinking {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+}
+.pilotThinking span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #a4dcd0;
+  border-top-color: #006953;
+  border-radius: 50%;
+}
+.pilotMore {
+  padding: 9px 17px;
+  border-top: 1px solid var(--line);
+  max-height: 29%;
+  overflow: auto;
+}
+.pilotMore summary {
+  cursor: pointer;
+  color: #006850;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pilotMore .pilotSuggestions {
+  padding-top: 8px;
+}
+.pilotVoice {
+  padding: 12px 16px 9px;
+  border-top: 1px solid var(--line);
+}
+.pilotVoice button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.pilotVoice select {
+  flex: 1;
+  border: none;
+  background: var(--paper);
+  height: 40px;
+  font-size: 13px;
+}
+.pilotVoice small {
+  display: block;
+  line-height: 1.45;
+  font-size: 12px;
+  margin-top: 7px;
+  max-height: 3em;
+  overflow: auto;
+}
+.pilloitForm {
+  margin: 0 15px;
+  padding: 5px 5px 5px 12px;
+  border-radius: 15px;
+  border: 1px solid #adc4c9;
+}
+.pilloitForm:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #009e7920;
+}
+.pilloitForm input {
+  padding: 0;
+  border: none;
+  outline: none;
+  height: 39px;
+}
+.pilloitForm button {
+  background: var(--green);
+  color: white;
+  border-radius: 11px;
+}
+.pilotFoot {
+  padding: 9px 18px 13px;
+  justify-content: space-between;
+  color: #536678;
+  font-size: 11px;
+}
+.pilotFoot span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pilotFoot a {
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .pilloitDrawer {
+    right: 12px;
+    top: 65px;
+    height: min(650px, calc(100dvh - 78px));
+  }
+  .pilloitFab:not(.active) span {
+    display: none;
+  }
+  .pilloitFab.active span {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .pilloitFab .pilotAuto {
+    width: 44px;
+  }
+  .shell > header:has(.pilloitFab.active) .demo {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  .shell > header .demo {
+    font-size: 10px;
+    padding: 4px 5px;
+  }
+  .shell > header .demo:before {
+    display: none;
+  }
+  .pilloitDrawer .pilloitBody {
+    padding: 12px;
+  }
+  .pilotIntro h2 {
+    font-size: 19px;
+  }
+  .pilotVoice button {
+    padding: 7px;
+  }
+}
+@media (max-height: 590px) {
+  .pilloitDrawer {
+    inset: 4px 8px 4px auto;
+    height: calc(100dvh - 8px);
+  }
+  .pilloitHead {
+    padding: 5px 12px;
+  }
+  .pilloitHead small,
+  .pilotFoot span {
+    display: none;
+  }
+  .pilotVoice,
+  .pilotFoot {
+    padding-block: 4px;
+  }
+  .pilotVoice small {
+    max-height: 1.5em;
+  }
+}
+@keyframes pilotHello {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 17deg;
+  }
+  70% {
+    rotate: -13deg;
+  }
+}
+@keyframes pilotBlink {
+  0%,
+  92%,
+  100% {
+    scale: 1;
+  }
+  96% {
+    scale: 1 0.1;
+  }
+}
+@keyframes pilotEnter {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.98;
+  }
+}
+@keyframes pilotWait {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pilotWave {
+    transform-origin: 100px 72px;
+    animation: pilotHello 0.55s 0.28s 3;
+  }
+  .pilotAuto:has(.pilotWave) .autoEyes {
+    transform-origin: 55px 43px;
+    animation: pilotBlink 2.1s 2;
+  }
+  .pilloitFab:hover .pilotWave {
+    animation-iteration-count: infinite;
+  }
+  .pilloitDrawer {
+    transform-origin: top right;
+    animation: pilotEnter 0.23s ease-out;
+  }
+  .pilloitMsg {
+    animation: arrivePanel 0.2s ease-out;
+  }
+  .pilotThinking span {
+    animation: pilotWait 0.7s linear infinite;
+  }
+}
+
+.pilotVoice[data-active='true'] button {
+  color: white;
+  background: #006854;
+}
+.pilotVoice[data-active='true'] small {
+  color: #005744;
+  font-weight: 600;
+}
+@media (max-width: 360px) {
+  .shell > header {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .shell > header .brand {
+    font-size: 18px;
+  }
+  .shell > header .brand img {
+    width: 22px;
+    margin-right: 4px;
+  }
+  .shell > header .demo {
+    white-space: normal;
+    line-height: 1.1;
+    max-width: 50px;
+  }
+  .shell > header .pilloitFab .pilotAuto {
+    width: 37px;
+  }
+  .shell > header .pilloitFab.active span {
+    display: none;
+  }
+  .shell > header .pilloitFab.active > svg:last-child {
+    width: 15px;
+  }
+  .pilotVoice,
+  .pilotFoot {
+    padding-inline: 10px;
+  }
+  .pilloitForm {
+    margin-inline: 10px;
+  }
+  .pilloitForm input {
+    font-size: 13px;
+  }
+}
+@media (max-height: 690px) {
+  .pilotSuggestions button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .pilotIntro {
+    margin: 0 0 10px;
+  }
+  .pilotIntro .pilotAuto {
+    width: 68px;
+  }
+  .pilotIntro p {
+    font-size: 12px;
+  }
+  .pilotSuggestions {
+    gap: 5px;
+  }
+}
+
+.pilloitHead .pilotAuto {
+  width: 44px;
+}
+.pilotLot small {
+  line-height: 1.35;
+}
+@media (max-width: 360px) {
+  .pilloitHead .pilotAuto {
+    width: 32px;
+  }
+  .pilloitHead {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+}

@@ -1,0 +1,38 @@
+@keyframes arrivePanel {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell main:not(:has(.guidance)) :is(h1, .banner, .intro),
+  .shell dialog[open],
+  .canvas > .detail {
+    animation: arrivePanel 0.24s ease-out;
+  }
+  .shell :is(button, nav a) {
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      box-shadow 0.18s,
+      scale 0.16s;
+  }
+  .shell :is(button, nav a):active {
+    scale: 0.97;
+  }
+  .shell nav a:hover {
+    box-shadow: 0 5px 17px #0a45322b;
+  }
+  .listing .result {
+    transition:
+      background-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .listing .result[aria-pressed='true'] {
+    box-shadow: inset 4px 0 #008565;
+  }
+}

@@ -1,0 +1,186 @@
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+.metrics span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.metrics svg {
+  width: 16px;
+}
+.listInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px 10px;
+  font-size: 12px;
+}
+.listInfo .metrics,
+.listInfo small {
+  font-size: 12px;
+}
+.listInfo .metrics {
+  gap: 2px 7px;
+}
+.listInfo .tools {
+  gap: 0;
+}
+.listing {
+  border-bottom: 1px solid var(--line);
+}
+.listing .result {
+  width: 100%;
+  padding-block: 12px 6px;
+  border-bottom: 0;
+}
+.listing:has([aria-pressed='true']) .listInfo {
+  background: var(--soft);
+  box-shadow: inset 4px 0 var(--green);
+}
+.requestLink {
+  color: var(--green);
+  padding: 6px;
+  background: transparent;
+  flex: none;
+}
+.listHint {
+  display: none;
+}
+.detail > .primary {
+  width: 100%;
+}
+.schedule {
+  display: grid;
+  gap: 7px;
+}
+.when {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1.18fr;
+}
+.when input {
+  padding: 0 7px;
+  height: 39px;
+}
+.clockFields {
+  border: 1px solid #cfd9e1;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 39px;
+}
+.clockFields select {
+  height: 35px;
+  padding: 0 1px;
+  width: auto;
+  flex: auto;
+  border: 0;
+}
+.quick,
+.stay,
+.stay label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quick button {
+  flex: 1;
+  background: #f1f5f7;
+  font-size: 12px;
+  padding: 7px 2px;
+  white-space: nowrap;
+}
+.quick button:hover {
+  background: var(--mint);
+}
+.stay {
+  justify-content: space-between;
+}
+.stay select {
+  width: auto;
+  height: 34px;
+  padding: 0 5px;
+}
+.stay small {
+  font-size: 12px;
+}
+[role='alert'] {
+  color: #9f311c;
+}
+.profileMenu {
+  position: relative;
+}
+header .profileMenu .avatar {
+  display: inline-flex;
+  padding: 0;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.dropdown {
+  width: min(300px, 92vw);
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 30;
+  padding: 12px;
+  max-height: 80dvh;
+  overflow: auto;
+}
+.dropdown .row {
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  padding: 8px 6px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.dropdown a {
+  display: block;
+  font-weight: 500;
+  padding: 11px;
+  border-radius: 6px;
+}
+.dropdown a:hover {
+  background: var(--soft);
+}
+
+.intro .from select {
+  max-width: 60%;
+  text-overflow: ellipsis;
+}
+.listing .result > div {
+  min-width: 0;
+}
+.listing .result strong {
+  overflow-wrap: anywhere;
+}
+.listing .result b {
+  font-variant-numeric: tabular-nums;
+}
+.listing .result .row {
+  align-items: baseline;
+}
+.listing .availability {
+  display: block;
+  margin-top: 3px;
+}
+.listing .lotArt {
+  border-radius: 10px;
+}
+.listing .requestLink {
+  border: 1px solid #b6dacf;
+  background: white;
+  padding: 7px 9px;
+  border-radius: 9px;
+}
+.listing .requestLink:hover {
+  background: var(--green);
+  color: white;
+}

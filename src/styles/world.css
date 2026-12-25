@@ -1,0 +1,194 @@
+.streetView {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  isolation: isolate;
+  overflow: hidden;
+}
+.streetView > .sceneHost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.streetView.loaded > .sceneHost {
+  opacity: 1;
+}
+.streetView .worldSource {
+  font-size: 12px;
+  bottom: 6px;
+  max-width: calc(100% - 24px);
+  border-radius: 6px;
+  padding: 4px 9px;
+  color: var(--ink);
+}
+.worldStage {
+  background: white;
+  display: grid;
+  gap: 10px;
+}
+.worldStage:fullscreen {
+  padding: 12px;
+  grid-template-rows: auto 1fr auto;
+}
+.worldStage:fullscreen .viewer {
+  height: 100%;
+}
+.worldStage .viewer {
+  background: #e0ebf3;
+  height: min(62vh, 580px);
+  border-radius: 14px;
+}
+.guidance.night .mapplsSource {
+  color: white;
+}
+.guidance .streetView .mapplsSource {
+  color: var(--ink);
+}
+.guidance .journeyTools {
+  max-height: 46%;
+  overflow: auto;
+}
+.guidance .perspective {
+  z-index: 5;
+}
+@media (max-width: 800px) {
+  .guidance .journeyTools {
+    bottom: 48px;
+    padding: 8px;
+    gap: 5px;
+    max-height: 36%;
+  }
+  .guidance .tools select {
+    height: 32px;
+    flex: auto;
+    min-width: 0;
+  }
+  .guidance .journeyTools small {
+    font-size: 11px;
+  }
+  .guidance .perspective {
+    top: 148px;
+  }
+  .streetView .worldSource {
+    font-size: 11px;
+  }
+}
+
+.worldStage .worldSource {
+  z-index: 3;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.streetView > .beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+
+.guidance .perspective button {
+  display: grid;
+  gap: 2px;
+  min-width: 62px;
+  justify-items: center;
+  line-height: 1.15;
+}
+.guidance .perspective button small {
+  color: inherit;
+  font-size: 10px;
+  padding: 0;
+  opacity: 0.86;
+}
+.guidance .perspective button[aria-pressed='true'] {
+  background: #073c38;
+  color: white;
+}
+.guidance .perspective {
+  box-shadow: 0 3px 16px #1026342b;
+}
+.guidance .journeyTools {
+  bottom: 48px;
+}
+.guidance .instruction {
+  max-height: 136px;
+  overflow: auto;
+}
+.guidance .streetView .worldSource {
+  max-width: calc(100% - 114px);
+}
+.guidance .streetView:not(.loaded) .worldSource {
+  display: none;
+}
+@media (max-width: 800px) {
+  .guidance .perspective {
+    top: 148px;
+    right: 8px;
+  }
+  .guidance .perspective button {
+    padding: 6px 9px;
+  }
+}
+@media (max-height: 600px) {
+  .guidance .instruction {
+    max-height: 96px;
+  }
+  .guidance .perspective {
+    top: 108px;
+  }
+  .guidance .journeyTools {
+    max-height: 33%;
+  }
+}
+
+.guidance .streetView > .worldSource {
+  z-index: 6;
+  max-width: calc(100% - 24px);
+  bottom: 6px;
+  line-height: 1.2;
+}
+.guidance .streetView.loaded > .sceneHost {
+  z-index: 0;
+}
+
+/* Preserve the live map's SDK navigation session without a second full-sized framebuffer. */
+.guidance.sceneActive > .liveMap {
+  width: 8px;
+  height: 8px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sceneFocus {
+  position: absolute;
+  left: -15px;
+  top: -64px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  color: white;
+  background: #006e64;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #001b3059;
+}
+.sceneFocus:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+.sceneFocus::after {
+  content: '';
+  position: absolute;
+  top: 26px;
+  width: 2px;
+  height: 13px;
+  background: white;
+  box-shadow: 0 1px 3px #001b30ab;
+}

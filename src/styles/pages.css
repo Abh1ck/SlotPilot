@@ -1,0 +1,166 @@
+.page,
+.welcome {
+  max-width: 870px;
+  margin: auto;
+  padding: 38px 28px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.page section,
+.welcome section,
+form {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.page p,
+.welcome p {
+  font-size: 15px;
+}
+.page section > *,
+.welcome section > * {
+  margin-block: 5px;
+}
+.page a,
+.grid svg {
+  color: var(--green);
+}
+.page .row {
+  flex-wrap: wrap;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 55px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+meter {
+  width: 100%;
+  height: 23px;
+}
+.viewer,
+.banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: white;
+  border-radius: 18px;
+  padding: 58px 12px;
+  gap: 12px;
+}
+.viewer > svg {
+  width: 62px;
+  height: 62px;
+  color: #4bddb0;
+}
+.viewer p {
+  color: white;
+}
+.viewer button {
+  color: var(--ink);
+}
+.banner {
+  height: 190px;
+}
+.banner div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 30px;
+  gap: 10px;
+  background: white;
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.banner img {
+  width: 40px;
+}
+.welcome h1 {
+  margin: 22px 0 6px;
+  font-size: clamp(30px, 4vw, 46px);
+}
+.welcome .grid {
+  margin: 20px 0;
+}
+
+.welcomeRoute {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #2666d6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.welcomeRoute path {
+  vector-effect: non-scaling-stroke;
+}
+.welcomePin {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: var(--shadow);
+}
+.welcomePin.start {
+  left: 9.8%;
+  top: 75%;
+  width: 19px;
+  height: 19px;
+  background: #2666d6;
+}
+.welcomePin.finish {
+  left: 90.8%;
+  top: 16.25%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  font-size: 18px;
+  font-weight: 700;
+  width: 35px;
+  height: 35px;
+}
+.welcome .grid h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome .grid section:has(a:hover) {
+  border-color: #93cfc1;
+}
+@keyframes drawTrip {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcomeRoute path {
+    stroke-dasharray: 1;
+    animation: drawTrip 1.35s ease-in-out both;
+  }
+  .welcome .grid a svg {
+    transition: translate 0.2s;
+  }
+  .welcome .grid a:hover svg {
+    translate: 4px;
+  }
+}
